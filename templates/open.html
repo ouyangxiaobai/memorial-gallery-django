@@ -1,0 +1,144 @@
+{% extends 'public.html' %}
+
+{% block main %}
+    <section class="wpo-page-title">
+        <div class="container">
+            <div class="row">
+                <div class="col col-xs-12">
+                    <div class="wpo-breadcumb-wrap">
+                        <h2>开放时间</h2>
+                        <ol class="wpo-breadcumb-wrap">
+                            <li><a href="{% url 'home' %}">首页</a></li>
+                            <li>纪念馆开放时间</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .goal span, strong {
+            font-size: 21px !important;
+        }
+
+
+        .title {
+            padding-bottom: 20px;
+            margin-top: 0;
+        }
+
+        .phone {
+            font-size: 21px;
+            text-align: center;
+            border: 1px solid #c29a7b;
+            border-radius: 10px;
+            padding: 15px;
+            display: block;
+            margin-top: 30px;
+            background-color: #cba280;
+            color: #18275e;
+        }
+
+        .donate-progress-wrap {
+            margin-bottom: 20px;
+        }
+
+        .hint {
+            text-align: center;
+        }
+
+        .wpo-running-campaign-section {
+            background: url('/static/assets/images/back01.jpg');
+        }
+    </style>
+    <section class="wpo-running-campaign-section wpo-running-campaign-section-s2 section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col col-lg-10">
+                    <div class="running-campaign-wrap">
+                        <div class="row align-items-center">
+                            <div class="col-lg-5">
+                                <div class="campaign-img">
+                                    <img src="/static/assets/images/date.jpg" alt="" height="310px;">
+                                </div>
+                            </div>
+                            <div class="col-lg-7">
+                                <div class="running-campaign-content">
+                                    <h2 class="title">场馆开放时间</h2>
+                                    <div class="donate-progress-wrap">
+                                        <div class="progress-text">
+                                            <div class="goal">
+                                                <span>开馆时间:</span>
+                                                <strong>{{ memo.enter }}</strong>
+                                            </div>
+                                            <div class="goal">
+                                                <span>停止入馆时间:</span>
+                                                <strong>{{ memo.stop }}</strong>
+                                            </div>
+                                            <div class="goal">
+                                                <span>闭馆时间:</span>
+                                                <strong>{{ memo.close }}</strong>
+                                            </div>
+                                        </div>
+                                        <p class="phone">服务资讯电话: <strong>{{ memo.phone }}</strong></p>
+                                        <p class="hint">温馨提示：{{ memo.hint }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 右侧 -->
+                <style>
+                    .blog-sidebar .about-aa {
+                        background-color: #ffffff;
+                        position: relative;
+                        z-index: 1;
+                        text-align: left;
+
+                    }
+
+                    .blog-sidebar .about-aa ul {
+                        list-style: none;
+                    }
+
+                    .blog-sidebar .about-aa ul li {
+                        border-bottom: 1px solid #d6d6d6;
+                        padding: 15px 10px;
+
+                    }
+
+                    .blog-sidebar .about-aa ul li a {
+                        color: #000000;
+                    }
+
+                    .active {
+                        background-color: #de2045;
+                    }
+
+                    .active a {
+                        color: #FFFFFF !important;
+                    }
+
+                    .blog-sidebar {
+                        padding-left: 15px;
+                    }
+                </style>
+                <div class="col col-lg-2">
+                    <div class="blog-sidebar">
+
+                        <div class="widget about-aa">
+                            <ul>
+                                <li class="active"><a href="">开放时间</a></li>
+                                <li><a href="{% url 'introduce' %}">纪念馆介绍</a></li>
+                                <li><a href="{% url 'know' %}">参观须知</a></li>
+                                <li><a href="{% url 'traffic' %}">交通路线</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

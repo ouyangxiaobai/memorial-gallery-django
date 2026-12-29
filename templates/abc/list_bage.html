@@ -1,0 +1,120 @@
+{% extends 'abc/public.html' %}
+
+{% block main %}
+    <!--页面主要内容-->
+    <main class="lyear-layout-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>最新资讯管理列表</h3>
+                        </div>
+                        <div class="card-toolbar clearfix">
+                            <form action="{% url 'list_back' %}" method="get">
+                                <div class="input-group col-xs-4">
+                                    <input type="text" class="form-control" value="" name="keyword" placeholder="请输入标题">
+                                    <div class="input-group-btn">
+                                        <button class="btn btn-success dropdown-toggle " id="search-btn" type="submit">
+                                            查找
+                                        </button>
+                                        <a class="btn btn-primary" href="{% url 'list_add' %}"
+                                           style="margin-left: 20px"><i
+                                                class="mdi mdi-plus"></i> 新增</a>
+                                    </div>
+                                </div>
+
+                            </form>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>资讯标题</th>
+                                        <th>来源</th>
+                                        <th>评论数</th>
+                                        <th>浏览数</th>
+                                        <th>发布时间</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for foo in list %}
+                                        <tr>
+                                            <td>{{ foo.id }}</td>
+                                            <td>
+                                                <a href="{% url 'list_show' foo.id %}">
+                                                    {{ foo.title }}
+                                                </a>
+                                            </td>
+                                            <td>{{ foo.source }}</td>
+                                            <td>{{ foo.aaa }}</td>
+                                            <td>{{ foo.browse }}</td>
+                                            <td>{{ foo.release }}</td>
+                                            <td>
+                                                {% if foo.status %}
+                                                    <font class="text-success">显示</font>
+                                                {% else %}
+                                                    <font class="text-danger">禁用</font>
+                                                {% endif %}
+
+                                            </td>
+                                            <td>
+                                                <div class="btn-group">
+                                                    <a class="btn btn-xs btn-success"
+                                                       href="{% url 'list_edit' foo.id %}"
+                                                       data-toggle="tooltip">编辑</a>
+                                                    <a class="btn btn-xs btn-default"
+                                                       href="{% url 'list_show' foo.id %}"
+                                                       data-toggle="tooltip">查看</a>
+                                                    <a class="btn btn-xs btn-danger"
+                                                       href="{% url 'del_list' foo.id %}"
+                                                       data-toggle="tooltip" onclick="return confirm('你确定要删除吗')">删除</a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <ul class="pagination">
+                                {% if list.has_previous %}
+                                    <li><a href="/abc/list_back?page={{ list.previous_page_number }}">«</a></li>
+                                {% else %}
+                                    <li class="disabled"><span>«</span></li>
+                                {% endif %}
+                                {% for p in paginator.page_range %}
+                                    {% if p == page.number %}
+                                        <li class="active"><a href="/abc/list_back?page={{ p }}">{{ p }}</a></li>
+                                    {% else %}
+                                        <li><a href="/abc/list_back?page={{ p }}">{{ p }}</a></li>
+                                    {% endif %}
+                                {% endfor %}
+
+                                {% if list.has_next %}
+                                    <li><a href="/abc/list_back?page={{ list.next_page_number }}">»</a></li>
+                                {% else %}
+                                    <li class="disabled"><span>»</span></li>
+                                {% endif %}
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!--End 页面主要内容-->
+    <script type="text/javascript">
+        $(function () {
+            $('.search-bar .dropdown-menu a').click(function () {
+                var field = $(this).data('field') || '';
+                $('#search-field').val(field);
+                $('#search-btn').html($(this).text() + ' <span class="caret"></span>');
+            });
+        });
+    </script>
+{% endblock %}

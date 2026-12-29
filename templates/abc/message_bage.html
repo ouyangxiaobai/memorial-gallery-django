@@ -1,0 +1,75 @@
+{% extends 'abc/public.html' %}
+
+{% block main %}
+    <!--页面主要内容-->
+    <main class="lyear-layout-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3> 前台留言管理</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>姓名</th>
+                                        <th>邮箱</th>
+                                        <th>手机号</th>
+                                        <th>留言内容</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for foo in list %}
+                                        <tr>
+                                            <td>{{ foo.id }}</td>
+                                            <td>{{ foo.name }}</td>
+                                            <td>{{ foo.email }}</td>
+                                            <td>{{ foo.phone }}</td>
+                                            <td>{{ foo.content }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <ul class="pagination">
+                                {% if list.has_previous %}
+                                    <li><a href="/abc/message_bage?page={{ list.previous_page_number }}">«</a></li>
+                                {% else %}
+                                    <li class="disabled"><span>«</span></li>
+                                {% endif %}
+                                {% for p in paginator.page_range %}
+                                    {% if p == page.number %}
+                                        <li class="active"><a href="/abc/message_bage?page={{ p }}">{{ p }}</a></li>
+                                    {% else %}
+                                        <li><a href="/abc/message_bage?page={{ p }}">{{ p }}</a></li>
+                                    {% endif %}
+                                {% endfor %}
+
+                                {% if list.has_next %}
+                                    <li><a href="/abc/message_bage?page={{ list.next_page_number }}">»</a></li>
+                                {% else %}
+                                    <li class="disabled"><span>»</span></li>
+                                {% endif %}
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script type="text/javascript">
+        $(function () {
+            $('.search-bar .dropdown-menu a').click(function () {
+                var field = $(this).data('field') || '';
+                $('#search-field').val(field);
+                $('#search-btn').html($(this).text() + ' <span class="caret"></span>');
+            });
+        });
+    </script>
+{% endblock %}

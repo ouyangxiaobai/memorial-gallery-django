@@ -1,0 +1,106 @@
+{% extends 'public.html' %}
+
+
+{% block main %}
+
+    <section class="wpo-page-title">
+        <div class="container">
+            <div class="row">
+                <div class="col col-xs-12">
+                    <div class="wpo-breadcumb-wrap">
+                        <h2>参观须知</h2>
+                        <ol class="wpo-breadcumb-wrap">
+                            <li><a href="{% url 'home' %}">首页</a></li>
+                            <li>参观须知</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .goal span, strong {
+            font-size: 21px !important;
+        }
+
+        .wpo-running-campaign-section {
+            background: url('/static/assets/images/back01.jpg');
+        }
+
+        .infocontent p {
+            font-size: 18px;
+            color: #101010 !important;
+            line-height: 28px;
+            text-align: justify;
+
+        }
+    </style>
+    <section class="wpo-running-campaign-section wpo-running-campaign-section-s2 section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col col-lg-10">
+                    <div class="running-campaign-wrap">
+                        <div class="row align-items-center">
+                            <h2 style="text-align: center;">参观须知</h2>
+                            <div class="info-container">
+                                <div class="infocontent">
+                                    {{ memo.inform | safe }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 右侧 -->
+                <style>
+                    .blog-sidebar .about-aa {
+                        background-color: #ffffff;
+                        position: relative;
+                        z-index: 1;
+                        text-align: left;
+
+                    }
+
+                    .blog-sidebar .about-aa ul {
+                        list-style: none;
+                    }
+
+                    .blog-sidebar .about-aa ul li {
+                        border-bottom: 1px solid #d6d6d6;
+                        padding: 15px 10px;
+
+                    }
+
+                    .blog-sidebar .about-aa ul li a {
+                        color: #000000;
+                    }
+
+                    .active {
+                        background-color: #de2045;
+                    }
+
+                    .active a {
+                        color: #FFFFFF !important;
+                    }
+
+                    .blog-sidebar {
+                        padding-left: 15px;
+                    }
+                </style>
+                <div class="col col-lg-2">
+                    <div class="blog-sidebar">
+
+                        <div class="widget about-aa">
+                            <ul>
+                                <li><a href="{% url 'open' %}">开放时间</a></li>
+                                <li><a href="{% url 'introduce' %}">纪念馆介绍</a></li>
+                                <li class="active"><a href="{% url 'know' %}">参观须知</a></li>
+                                <li><a href="{% url 'traffic' %}">交通路线</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

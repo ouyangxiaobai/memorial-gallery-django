@@ -1,0 +1,90 @@
+{% extends 'abc/public.html' %}
+
+{% block main %}
+    <main class="lyear-layout-content">
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <a class="btn btn-primary" href="{% url 'display_add' %}"
+                               style="margin-left: 20px"><i
+                                    class="mdi mdi-plus"></i> 新增</a>
+                        </div>
+                        <div class="card-body">
+
+                            <ul class="nav nav-tabs nav-justified">
+                                <li class="active">
+                                    <a data-toggle="tab" href="#home-basic">基本陈列</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a data-toggle="tab" href="#profile-basic">专题陈列</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a data-toggle="tab" href="#messages-basic">文艺作品</a>
+                                </li>
+
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade active in" id="home-basic">
+                                    <div class="card">
+                                        <div class="card-body">
+
+                                            <div class="masonry-grid" data-provide="photoswipe">
+                                                {% for foo in list1 %}
+                                                    <a class="masonry-item" href="#">
+                                                        <img src="/static/{{ foo.image }}"
+                                                             alt="The selected child description">
+                                                    </a>
+                                                {% endfor %}
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="profile-basic">
+                                    <div class="card">
+                                        <div class="card-body">
+
+                                            <div class="masonry-grid" data-provide="photoswipe">
+                                                {% for foo in list2 %}
+                                                    <a class="masonry-item" href="#">
+                                                        <img src="/static/{{ foo.image }}"
+                                                             alt="The selected child description">
+                                                    </a>
+                                                {% endfor %}
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="messages-basic">
+                                    <div class="card">
+                                        <div class="card-body">
+
+                                            <div class="masonry-grid" data-provide="photoswipe">
+                                                {% for foo in list3 %}
+                                                    <a class="masonry-item" href="#">
+                                                        <img src="/static/{{ foo.image }}"
+                                                             alt="The selected child description">
+                                                    </a>
+                                                {% endfor %}
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'abc/public.html' %}
+
+{% block main %}
+    <main class="lyear-layout-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>前台设置</h3>
+                        </div>
+                        <div class="card-body">
+                            <form action="{% url 'setting' %}" method="post" class="row"
+                                  enctype="multipart/form-data">
+                                <div class="form-group col-md-12">
+                                    <label for="title">入馆时间</label>
+                                    <input type="text" class="form-control" id="title" name="enter"
+                                           value="{{ details.enter }}"
+                                           required/>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="tags">停止入馆时间</label>
+                                    <input class="js-tags-input form-control" type="text" id="tags"
+                                           value="{{ details.stop }}" name="stop" required/>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="tags">闭馆时间</label>
+                                    <input class="js-tags-input form-control" type="text" id="tags"
+                                           value="{{ details.close }}" name="close" required/>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="tags">温馨提示</label>
+                                    <input class="js-tags-input form-control" type="text" id="tags"
+                                           value="{{ details.hint }}" name="hint" required/>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="tags">服务电话</label>
+                                    <input class="js-tags-input form-control" type="text" id="tags"
+                                           value="{{ details.phone }}" name="phone" required/>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="tags">交通提示</label>
+                                    <input class="js-tags-input form-control" type="text" id="tags"
+                                           value="{{ details.traffic }}" name="traffic" required/>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="content">纪念馆介绍</label>
+                                    <textarea id="mytextarea" name="summarize"
+                                              required>{{ details.summarize }}</textarea>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="content">参馆须知</label>
+                                    <textarea id="mytextarea" name="inform"
+                                              required>{{ details.inform }}</textarea>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <button type="submit" class="btn btn-primary ajax-post" target-form="add-form">更 新
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script type="text/javascript">
+        var file = document.getElementById('file1');
+        var image = document.getElementById("up");
+        file.onchange = function () {
+            var fileData = this.files[0];
+            var pettern = /^image/;
+
+            console.info(fileData.type)
+
+            if (!pettern.test(fileData.type)) {
+                alert("图片格式不正确");
+                return;
+            }
+            var reader = new FileReader();
+            reader.readAsDataURL(fileData);
+            reader.onload = function (e) {
+                console.log(e); //查看对象
+                console.log(this.result);
+                image.setAttribute("src", this.result)
+            }
+        }
+    </script>
+{% endblock %}
+

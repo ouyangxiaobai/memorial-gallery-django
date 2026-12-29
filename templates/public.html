@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="wpOceans">
+    <title>毛岸青线上纪念馆</title>
+    <link href="/static/assets/css/themify-icons.css" rel="stylesheet">
+    <link href="/static/assets/css/flaticon.css" rel="stylesheet">
+    <link href="/static/assets/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/static/assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/assets/css/animate.css" rel="stylesheet">
+    <link href="/static/assets/css/owl.carousel.css" rel="stylesheet">
+    <link href="/static/assets/css/owl.theme.css" rel="stylesheet">
+    <link href="/static/assets/css/slick.css" rel="stylesheet">
+    <link href="/static/assets/css/slick-theme.css" rel="stylesheet">
+    <link href="/static/assets/css/swiper.min.css" rel="stylesheet">
+    <link href="/static/assets/css/owl.transitions.css" rel="stylesheet">
+    <link href="/static/assets/css/jquery.fancybox.css" rel="stylesheet">
+    <link href="/static/assets/css/odometer-theme-default.css" rel="stylesheet">
+    <link href="/static/assets/sass/style.css" rel="stylesheet">
+    <style>
+        .d-lg-none {
+            display: none !important;
+        }
+
+        body {
+            font-family: "Microsoft YaHei" !important;
+        }
+    </style>
+</head>
+
+<body>
+<div class="page-wrapper">
+
+    <div class="preloader">
+        <div class="vertical-centered-box">
+            <div class="content">
+                <div class="loader-circle"></div>
+                <div class="loader-line-mask">
+                    <div class="loader-line"></div>
+                </div>
+                <img src="/static/assets/images/preloader.png" alt="">
+            </div>
+        </div>
+    </div>
+
+    <header id="header">
+        <div class="wpo-site-header">
+            <nav class="navigation navbar navbar-expand-lg navbar-light">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-lg-2 col-md-5 col-sm-4 col-6">
+                            <div class="navbar-header">
+                                <a class="navbar-brand" href="{% url 'home' %}" style="color: #ac2925 !important;">毛岸青线上纪念馆</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-md-1 col-sm-1 col-1">
+                            <div id="navbar" class="collapse navbar-collapse navigation-holder">
+                                <button class="menu-close"><i class="ti-close"></i></button>
+                                <ul class="nav navbar-nav mb-2 mb-lg-0">
+                                    <li><a href="{% url 'home' %}">首页</a></li>
+                                    <li class="menu-item-has-children">
+                                        <a href="#">参观导览</a>
+                                        <ul class="sub-menu">
+                                            <li><a href="{% url 'open' %}">开馆时间</a></li>
+                                            <li><a href="{% url 'introduce' %}">纪念馆介绍</a></li>
+                                            <li><a href="{% url 'know' %}">参观须知</a></li>
+                                            <li><a href="{% url 'traffic' %}">交通路线</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="{% url 'list' %}">资讯动态</a></li>
+                                    <li><a href="{% url 'story' %}">红色故事</a></li>
+                                    <li><a href="{% url 'script' 1 %}">展览藏品</a></li>
+                                    <li><a href="{% url 'display' 5 %}">陈列展览</a></li>
+                                    <li><a href="{% url 'message' %}">给我们留言</a></li>
+                                    <li><a href="{% url 'setting' %}" target="_blank">后台管理</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- 标头 -->
+    <style>
+        .wpo-page-title {
+            background: url('/static/assets/images/back.jpg') no-repeat center top/cover;
+        }
+
+        .wpo-page-title::before {
+            background: none;
+        }
+    </style>
+    {% block main %}
+
+    {% endblock %}
+
+    <footer class="wpo-site-footer">
+
+        <div class="wpo-lower-footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col col-xs-12">
+                        <p class="copyright"> 版权所属:李艳伟 .
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+
+<script src="/static/assets/js/jquery.min.js"></script>
+<script src="/static/assets/js/bootstrap.bundle.min.js"></script>
+<script src="/static/assets/js/modernizr.custom.js"></script>
+<script src="/static/assets/js/jquery.dlmenu.js"></script>
+<script src="/static/assets/js/jquery-plugin-collection.js"></script>
+<script src="/static/assets/js/script.js"></script>
+</body>
+</html>

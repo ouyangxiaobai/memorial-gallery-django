@@ -1,0 +1,193 @@
+{% extends 'public.html' %}
+
+
+{% block main %}
+    <section class="wpo-page-title">
+        <div class="container">
+            <div class="row">
+                <div class="col col-xs-12">
+                    <div class="wpo-breadcumb-wrap">
+                        <h2>展览藏品</h2>
+                        <ol class="wpo-breadcumb-wrap">
+                            <li><a href="index.html">首页</a></li>
+                            <li>展览藏品</li>
+                            <li>{{ detail.name }}</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <style>
+        .grid .details {
+            padding: 26px 10px;
+        }
+
+        .img-holder img {
+            height: 289px;
+        }
+
+        .blog-sidebar .tag-widget ul li {
+            margin-bottom: 0;
+        }
+
+        .a_hove {
+            background: #DE2045 !important;
+            color: #FFFFFF !important;
+        }
+    </style>
+    <section class="wpo-shop-section section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col  col-lg-9">
+                    <div class="blog-sidebar" style="padding-left:0;margin-bottom: 15px;">
+                        <div class="widget tag-widget" style="background-color: #f1e7df">
+                            <ul style="padding: 15px;">
+                                {% for type in types %}
+                                    {% if id == type.id %}
+                                        <li><a href="{% url 'script' type.id %}" class="a_hove">{{ type.name }}</a></li>
+                                    {% else %}
+                                        <li><a href="{% url 'script' type.id %}">{{ type.name }}</a></li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="shop-grids clearfix">
+                        {% for l in list %}
+                            <div class="grid">
+                                <div class="img-holder">
+                                    <img src="/static/{{ l.image }}" alt>
+                                </div>
+                                <div class="details">
+                                    <h3><a href="{% url 'cont_treashre' l.id %}">{{ l.title }}</a></h3>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="pagination-wrapper pagination-wrapper-left">
+
+                        <ul class="pg-pagination">
+                            {% if list.has_previous %}
+                                <li>
+                                    <a href="/script/{{ id }}?page={{ list.previous_page_number }}"
+                                       aria-label="Previous">
+                                        <i class="fi ti-angle-left"></i>
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li class="disabled">
+                                    <a href="#" aria-label="Previous">
+                                        <i class="fi ti-angle-left"></i>
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% for p in paginator.page_range %}
+                                {% if p == page.number %}
+                                    <li class="active"><a href="/script/{{ id }}?page={{ p }}">{{ p }}</a></li>
+                                {% else %}
+                                    <li><a href="/script/{{ id }}?page={{ p }}">{{ p }}</a></li>
+                                {% endif %}
+                            {% endfor %}
+
+                            {% if list.has_next %}
+                                <li>
+                                    <a href="/script/{{ id }}?page={{ list.next_page_number }}" aria-label="Next">
+                                        <i class="fi ti-angle-right"></i>
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li class="disabled">
+                                    <a href="#" aria-label="Next">
+                                        <i class="fi ti-angle-right"></i>
+                                    </a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                </div>
+
+
+                <!-- 右侧 -->
+                <style>
+                    .blog-sidebar .recent-post-widget .post .details {
+                        padding-left: 0;
+                    }
+
+                    .blog-sidebar .recent-post-widget .post .details {
+                        width: 100%;
+                    }
+
+                    .blog-sidebar .about-aa {
+                        background-color: #F9F4F4;
+                        padding: 45px;
+                        position: relative;
+                        z-index: 1;
+                        text-align: left;
+
+                    }
+
+                    .blog-sidebar .about-aa ul {
+                        list-style: none;
+                    }
+
+                    .blog-sidebar .about-aa ul li {
+                        padding-bottom: 15px;
+                    }
+
+                    .blog-sidebar > .widget + .widget {
+                        margin-top: 30px;
+                    }
+
+                    .blog-sidebar {
+                        padding-left: 15px;
+                    }
+                </style>
+                <div class="col col-lg-3">
+                    <div class="blog-sidebar">
+                        <div class="widget about-aa" style="padding: 22px;">
+                            <h3>场馆开放时间</h3>
+                            <ul>
+                                <li>开馆时间 {{ memo.enter }}</li>
+                                <li>停止入馆时间 {{ memo.stop }}</li>
+                                <li>闭馆时间 {{ memo.close }}</li>
+                            </ul>
+                            <p>温馨提示：{{ memo.hint }}</p>
+                        </div>
+                        <div class="widget recent-post-widget">
+                            <h3>最新资讯</h3>
+                            <div class="posts">
+                                {% for recommend in recommend_list %}
+                                    <div class="post">
+                                        <div class="details">
+                                            <h4><a href="{% url 'cont'  recommend.id %}">{{ recommend.title }}</a>
+                                            </h4>
+                                            <span class="date">{{ recommend.release }} </span>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="widget wpo-instagram-widget">
+                            <div class="widget-title">
+                                <h3>藏品推荐</h3>
+                            </div>
+                            <ul class="d-flex">
+                                {% for foo in recommend_treasure %}
+                                    <li><a href="{% url 'cont_treashre' foo.id %}"><img
+                                            src="/static/{{ foo.image }}"
+                                            alt="" style="width:100px;height: 80px;" title="{{ foo.title }}"></a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+{% endblock %}

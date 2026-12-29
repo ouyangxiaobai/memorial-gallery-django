@@ -1,0 +1,286 @@
+{% extends 'public.html' %}
+
+{% block main %}
+    <section class="wpo-hero-slider-s2">
+        <div class="swiper-container">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="slide-inner slide-bg-image" data-background="/static/images/轮播1.jpg">
+                        <div class="container-fluid">
+                            <div class="slide-content">
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="slide-inner slide-bg-image" data-background="/static/images/lunbo2.jpg">
+                        <div class="container-fluid">
+                            <div class="slide-content">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="slide-inner slide-bg-image" data-background="/static/images/lunbo3.jpg">
+                        <div class="container-fluid">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <style>
+        a {
+            color: #1d2327 !important;
+        }
+
+        .team-info-text ul li {
+            border-bottom: 1px solid #e3e3e3;
+            padding-left: 25px;
+        }
+
+        .education-area ul li::before {
+            top: 11px;
+            left: 10px;
+        }
+
+        .team-info-text h2 {
+            text-align: left;
+        }
+
+        .education-area ul li.last {
+            border-bottom: 0;
+        }
+
+        .education-area ul li.last {
+            padding-bottom: 15px;
+        }
+
+        .blog-sidebar .about-aa {
+            background-color: #F9F4F4;
+            padding: 45px;
+            position: relative;
+            z-index: 1;
+            text-align: left;
+
+        }
+
+        .blog-sidebar .about-aa ul {
+            list-style: none;
+        }
+
+        .blog-sidebar .about-aa ul li {
+            padding-bottom: 15px;
+
+        }
+
+
+        .title {
+            font-size: 27px !important;
+            margin: 15px 0;
+            color: #FFFFFF;
+            line-height: 26px !important;
+            background-image: url("/static/assets/images/icon-tit-hr-w.png") !important;
+            height: 26px;
+            padding-left: 25px;
+        }
+
+        .w-hr-bg {
+            background: url("/static/assets/images/icon-tit-hr-g.png") no-repeat left center;
+        }
+
+        .phone {
+            font-size: 21px;
+            text-align: center;
+            border: 1px solid #c29a7b;
+            border-radius: 10px;
+            padding: 15px;
+            display: block;
+            margin-top: 30px;
+            background-color: #cba280;
+            color: #18275e;
+        }
+
+        .wpo-about-text p {
+            margin-bottom: 0 !important;
+        }
+
+        .hint {
+            text-align: center;
+            color: #333333;
+            font-size: 15px !important;
+            margin-bottom: 0 !important;
+        }
+
+        .back1 {
+            padding: 25px 20px;
+            background: url("/static/assets/images/kgsj-bg.jpg") no-repeat;
+            background-size: 100% 100%;
+            color: #ffe0d0 !important;
+        }
+
+        .goal {
+            display: inline-block;
+            font-size: 17px;
+            padding-right: 10px;
+        }
+
+        .jiaotong li {
+            list-style: none;
+            padding: 8px 8px;
+            font-size: 17px;
+        }
+
+        .team-info-text {
+            padding: 0 !important;
+
+        }
+
+        .ex-wiget {
+            padding-top: 0 !important;
+        }
+
+        .wpo-hero-slider-s2 .slide-inner:before {
+            background: none !important;
+        }
+
+        .title-more {
+            float: right;
+            width: 64px;
+            height: 24px;
+            line-height: 26px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+    </style>
+    <!-- 资讯 -->
+    <section class="wpo-about-section-s2 section-padding">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-lg-8 col-md-12 col-12">
+                    <div class="wpo-about-wrap row">
+                        <!-- 陈列 -->
+                        <div class="col-md-12 col-lg-6" style="padding-right: 0;">
+                            <div class="wpo-hero-slider-s2" style="height: 455px !important;">
+                                <div class="swiper-container">
+                                    <div class="swiper-wrapper">
+                                        {% for display in displays %}
+                                            <div class="swiper-slide">
+                                                <div class="slide-inner slide-bg-image"
+                                                     data-background="/static/{{ display.image }}">
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+
+                                    </div>
+                                    <div class="swiper-pagination"></div>
+                                    <div class="swiper-button-next"></div>
+                                    <div class="swiper-button-prev"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 新闻资讯 -->
+                        <div class="col-md-12 col-lg-6" style="padding-left: 0;">
+                            <div class="education-area ex-wiget">
+                                <div class="team-info-text">
+                                    <h2>最新资讯
+                                        <div class="title-more ">
+                                            <a href="{% url 'list' %}">更多>></a>
+                                        </div>
+                                    </h2>
+                                    <ul>
+                                        {% for list in lists %}
+                                            <li>
+                                                <a href="{% url 'cont' list.id %}">{{ list.title }}</a>
+                                            </li>
+                                        {% endfor %}
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 col-12">
+                    <div class="wpo-about-text back1">
+                        <div class="running-campaign-content">
+                            <h2 class="title w-hr-bg">场馆开放时间</h2>
+                            <div class="donate-progress-wrap">
+                                <div class="progress-text">
+                                    <div class="goal">
+                                        <span>开馆时间:</span>
+                                        <strong>{{ memo.enter }}</strong>
+                                    </div>
+                                    <div class="goal">
+                                        <span>停止入馆时间:</span>
+                                        <strong>{{ memo.stop }}</strong>
+                                    </div>
+                                    <div class="goal">
+                                        <span>闭馆时间:</span>
+                                        <strong>{{ memo.close }}</strong>
+                                    </div>
+                                </div>
+                                <p class="phone">服务资讯电话: <strong>{{ memo.phone }}</strong></p>
+                                <p class="hint">温馨提示：{{ memo.hint }}</p>
+                            </div>
+                            <h2 class="title w-hr-bg">交通路线</h2>
+                            <div class="donate-progress-wrap">
+                                <ul class="jiaotong">
+                                    <li>{{ memo.traffic }}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+
+    </style>
+    <!-- 红色故事 -->
+    <section class="wpo-event-section">
+        <div class="container-fluid">
+            <div class="event-wrap">
+                <div class="row">
+                    <div class="col-lg-3 col-md-12 col-12">
+                        <div class="wpo-section-title">
+                            <h2>红色故事主题</h2>
+                        </div>
+                    </div>
+                    {% for story in storys %}
+                        <div class="col-lg-3 col-md-6 col-12">
+                            <div class="event-item">
+                                <div class="image">
+                                    <img src="/static/{{ story.image }}" alt="" style="height: 220px !important;">
+                                </div>
+                                <div class="event-content">
+                                    <h2><a href="{% url 'cont_story' story.id %}">{{ story.title }}</a></h2>
+                                    <div class="event-date">
+                                        <span class="date"><i class="fa fa-calendar"
+                                                              aria-hidden="true"></i>{{ story.release }}</span>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

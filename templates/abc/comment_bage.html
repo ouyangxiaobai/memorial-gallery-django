@@ -1,0 +1,153 @@
+{% extends 'abc/public.html' %}
+
+{% block main %}
+    <!--页面主要内容-->
+    <main class="lyear-layout-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>{{ tit }}</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                    <tr>
+                                        <th>资讯标题</th>
+                                        <th>评论</th>
+                                        <th>用户名称</th>
+                                        <th>发布时间</th>
+                                        <th>操作</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for comment in list %}
+                                        <tr>
+                                            {% if comment.article_id %}
+                                                <td>{{ comment.article_id.title }}</td>
+                                            {% elif comment.story_id %}
+                                                <td>{{ comment.story_id.title }}</td>
+                                            {% elif comment.treasure_id %}
+                                                <td>{{ comment.treasure_id.title }}</td>
+                                            {% endif %}
+                                            <td>{{ comment.content }}</td>
+                                            <td>{{ comment.name }}</td>
+                                            <td>{{ comment.create_time }}</td>
+                                            {% if comment.article_id %}
+                                                <td>
+                                                    <div class="btn-group">
+                                                        <a class="btn btn-xs btn-danger"
+                                                           href="{% url 'comment_del' comment.id %}"
+                                                           data-toggle="tooltip">删除</a>
+                                                    </div>
+                                                </td>
+                                            {% elif comment.story_id %}
+                                                <td>
+                                                    <div class="btn-group">
+                                                        <a class="btn btn-xs btn-danger"
+                                                           href="{% url 'comment_story_del' comment.id %}"
+                                                           data-toggle="tooltip">删除</a>
+                                                    </div>
+                                                </td>
+                                            {% elif comment.treasure_id %}
+                                                <td>
+                                                    <div class="btn-group">
+                                                        <a class="btn btn-xs btn-danger"
+                                                           href="{% url 'comment_treasure_del' comment.id %}"
+                                                           data-toggle="tooltip">删除</a>
+                                                    </div>
+                                                </td>
+                                            {% endif %}
+
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            {% if tit == "资讯动态评论管理" %}
+                                <ul class="pagination">
+                                    {% if list.has_previous %}
+                                        <li><a href="/abc/list_comment?page={{ list.previous_page_number }}">«</a></li>
+                                    {% else %}
+                                        <li class="disabled"><span>«</span></li>
+                                    {% endif %}
+                                    {% for p in paginator.page_range %}
+                                        {% if p == page.number %}
+                                            <li class="active"><a href="/abc/list_comment?page={{ p }}">{{ p }}</a></li>
+                                        {% else %}
+                                            <li><a href="/abc/list_comment?page={{ p }}">{{ p }}</a></li>
+                                        {% endif %}
+                                    {% endfor %}
+
+                                    {% if list.has_next %}
+                                        <li><a href="/abc/list_comment?page={{ list.next_page_number }}">»</a></li>
+                                    {% else %}
+                                        <li class="disabled"><span>»</span></li>
+                                    {% endif %}
+                                </ul>
+                            {% elif tit == "红色故事评论管理" %}
+                                <ul class="pagination">
+                                    {% if list.has_previous %}
+                                        <li><a href="/abc/story_comment?page={{ list.previous_page_number }}">«</a></li>
+                                    {% else %}
+                                        <li class="disabled"><span>«</span></li>
+                                    {% endif %}
+                                    {% for p in paginator.page_range %}
+                                        {% if p == page.number %}
+                                            <li class="active"><a href="/abc/story_comment?page={{ p }}">{{ p }}</a>
+                                            </li>
+                                        {% else %}
+                                            <li><a href="/abc/story_comment?page={{ p }}">{{ p }}</a></li>
+                                        {% endif %}
+                                    {% endfor %}
+
+                                    {% if list.has_next %}
+                                        <li><a href="/abc/story_comment?page={{ list.next_page_number }}">»</a></li>
+                                    {% else %}
+                                        <li class="disabled"><span>»</span></li>
+                                    {% endif %}
+                                </ul>
+                            {% elif tit == "展览藏品评论管理" %}
+                                <ul class="pagination">
+                                    {% if list.has_previous %}
+                                        <li><a href="/abc/treasure_comment?page={{ list.previous_page_number }}">«</a>
+                                        </li>
+                                    {% else %}
+                                        <li class="disabled"><span>«</span></li>
+                                    {% endif %}
+                                    {% for p in paginator.page_range %}
+                                        {% if p == page.number %}
+                                            <li class="active"><a href="/abc/treasure_comment?page={{ p }}">{{ p }}</a>
+                                            </li>
+                                        {% else %}
+                                            <li><a href="/abc/treasure_comment?page={{ p }}">{{ p }}</a></li>
+                                        {% endif %}
+                                    {% endfor %}
+
+                                    {% if list.has_next %}
+                                        <li><a href="/abc/treasure_comment?page={{ list.next_page_number }}">»</a></li>
+                                    {% else %}
+                                        <li class="disabled"><span>»</span></li>
+                                    {% endif %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!--End 页面主要内容-->
+    <script type="text/javascript">
+        $(function () {
+            $('.search-bar .dropdown-menu a').click(function () {
+                var field = $(this).data('field') || '';
+                $('#search-field').val(field);
+                $('#search-btn').html($(this).text() + ' <span class="caret"></span>');
+            });
+        });
+    </script>
+{% endblock %}

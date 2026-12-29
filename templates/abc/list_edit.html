@@ -1,0 +1,74 @@
+{% extends 'abc/public.html' %}
+
+{% block main %}
+    <main class="lyear-layout-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <form action="{% url 'list_edit' details.id %}" method="post" class="row">
+                                <div class="form-group col-md-12">
+                                    <label for="title">标题</label>
+                                    <input type="text" class="form-control" id="title" name="title"
+                                           value="{{ details.title }}"
+                                           required/>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="tags">来源</label>
+                                    <input class="js-tags-input form-control" type="text" id="tags"
+                                           value="{{ details.source }}" name="source" required/>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="content">内容</label>
+                                    <textarea id="mytextarea" name="mytextarea"
+                                              required>{{ details.content }}</textarea>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="tags">浏览量</label>
+                                    <input class="js-tags-input form-control" type="number" min="0" id="browse"
+                                           name="browse" required
+                                           value="{{ details.browse }}"/>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="status">状态</label>
+
+                                    <div class="clearfix">
+                                        {% if details.status %}
+                                            <label class="lyear-radio radio-inline radio-success">
+                                                <input type="radio" name="status" value="1" checked><span>启用</span>
+                                            </label>
+                                            <label class="lyear-radio radio-inline radio-danger">
+                                                <input type="radio" name="status" value="0"><span>禁用</span>
+                                            </label>
+                                        {% else %}
+                                            <label class="lyear-radio radio-inline radio-success">
+                                                <input type="radio" name="status" value="1"><span>启用</span>
+                                            </label>
+                                            <label class="lyear-radio radio-inline radio-danger">
+                                                <input type="radio" name="status" value="0" checked><span>禁用</span>
+                                            </label>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <button type="submit" class="btn btn-primary ajax-post" target-form="add-form">更 新
+                                    </button>
+                                    <a type="button" class="btn btn-default" href="{% url 'list_back' %}"
+                                    >返 回
+                                    </a>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+{% endblock %}
+

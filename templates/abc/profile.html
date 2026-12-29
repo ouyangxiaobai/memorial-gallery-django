@@ -1,0 +1,71 @@
+{% extends 'abc/public.html' %}
+
+{% block main %}
+    <main class="lyear-layout-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <form method="post" action="{% url 'profile' %}" enctype="multipart/form-data"
+                                  class="site-form">
+                                <div class="edit-avatar">
+                                    <img id="up" src="/static/{{ user.image }}" alt="..."
+                                         style="width: 84px;height: 84px;" class="img-avatar">
+                                    <div class="avatar-divider"></div>
+                                    <div class="edit-avatar-content">
+                                        <input id="file1" type="file" name="image" accept="static/*">
+                                    </div>
+                                </div>
+                                <hr>
+
+                                <div class="form-group">
+                                    <label for="username">用户名</label>
+                                    <input type="text" class="form-control" name="username" id="username"
+                                           value="{{ user.username }}" required/>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nickname">登录账户</label>
+                                    <input type="text" class="form-control" name="phone" id="nickname"
+                                           value="{{ user.phone }}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">邮箱</label>
+                                    <input type="email" class="form-control" name="email" id="email"
+                                           aria-describedby="emailHelp"
+                                           value="{{ user.email }}">
+                                </div>
+                                <button type="submit" class="btn btn-primary">保存</button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+    <script type="text/javascript">
+        var file = document.getElementById('file1');
+        var image = document.getElementById("up");
+        file.onchange = function () {
+            var fileData = this.files[0];
+            var pettern = /^image/;
+
+            console.info(fileData.type)
+
+            if (!pettern.test(fileData.type)) {
+                alert("图片格式不正确");
+                return;
+            }
+            var reader = new FileReader();
+            reader.readAsDataURL(fileData);
+            reader.onload = function (e) {
+                console.log(e); //查看对象
+                console.log(this.result);
+                image.setAttribute("src", this.result)
+            }
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,309 @@
+{% extends 'public.html' %}
+
+{% block main %}
+
+    <!-- 标头 -->
+    <style>
+        .wpo-page-title {
+            background: url('/static/assets/images/back.jpg') no-repeat center top/cover;
+        }
+
+        .wpo-page-title::before {
+            background: none;
+        }
+    </style>
+    <section class="wpo-page-title">
+        <div class="container">
+            <div class="row">
+                <div class="col col-xs-12">
+                    <div class="wpo-breadcumb-wrap">
+                        <h2>{{ type }}</h2>
+                        <ol class="wpo-breadcumb-wrap">
+                            <li><a href="{% url 'home' %}">首页</a></li>
+                            <li>{{ detail.title }}</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .entry-html p {
+            margin-bottom: 0.5em !important;
+        }
+
+        p {
+            color: #101010 !important;
+        }
+    </style>
+
+
+    <section class="wpo-blog-single-section section-padding">
+        <div class="container">
+            <div class="row">
+                <!-- 左侧 -->
+                <div class="col col-lg-9">
+                    <div class="wpo-blog-content">
+                        <div class="post format-standard-image">
+                            <h2>{{ detail.title }}</h2>
+                            <div class="entry-meta">
+                                <ul>
+                                    <li><i class="fi flaticon-user"></i> 来源 <a href="#">{{ detail.source }}</a></li>
+                                    <li><i class="fi flaticon-comment-white-oval-bubble"></i>评论数 {{ detail.aaa }}</li>
+                                    <li><i class="fi flaticon-calendar"></i> {{ detail.release }}</li>
+                                </ul>
+                            </div>
+                            {% if detail.image %}
+                                <img src="/static/{{ detail.image }}" alt=""
+                                     style="height: 350px; margin-bottom: 20px;">
+                            {% endif %}
+                            <div class="entry-html">
+                                {{ detail.content | safe }}
+                            </div>
+                        </div>
+                        {% if type == '红色故事' %}
+                            <div class="more-posts">
+                                <div class="previous-post">
+                                    <a href="{% url 'cont_story' first.id %}">
+                                        <span class="post-control-link">上一篇</span>
+                                        <span class="post-name">
+                                        {{ first.title }}
+                                    </span>
+                                    </a>
+                                </div>
+                                <div class="next-post">
+                                    <a href="{% url 'cont_story' last.id %}">
+                                        <span class="post-control-link">下一篇</span>
+                                        <span class="post-name">
+                                         {{ last.title }}
+                                    </span>
+                                    </a>
+                                </div>
+                            </div>
+                        {% elif type == '资讯动态' %}
+                            <div class="more-posts">
+                                <div class="previous-post">
+                                    <a href="{% url 'cont' first.id %}">
+                                        <span class="post-control-link">上一篇</span>
+                                        <span class="post-name">
+                                        {{ first.title }}
+                                    </span>
+                                    </a>
+                                </div>
+                                <div class="next-post">
+                                    <a href="{% url 'cont' last.id %}">
+                                        <span class="post-control-link">下一篇</span>
+                                        <span class="post-name">
+                                         {{ last.title }}
+                                    </span>
+                                    </a>
+                                </div>
+
+                            </div>
+                        {% endif %}
+                    </div>
+                    <!-- 评论 -->
+                    <style>
+                        .comments-date {
+                            font-size: 14px;
+                            font-weight: 400;
+                            color: #c5cff2;
+                            padding-left: 10px;
+                        }
+                    </style>
+                    <div class="wpo-shop-single-section">
+                        <div class="product-info">
+                            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active" id="Description-tab" data-bs-toggle="tab"
+                                       href="#Description" role="tab" aria-controls="Description"
+                                       aria-selected="true">评论</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="Review-tab" data-bs-toggle="tab" href="#Review" role="tab"
+                                       aria-controls="Review" aria-selected="false">新增评论</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div role="tabpanel" class="tab-pane active" id="Description">
+                                    <div class="col col-lg-10 col-12">
+                                        {% for c in comment_list %}
+                                            <div class="client-rv">
+                                                <div class="client-pic">
+                                                    <img src="/static/assets/images/shop/shop-single/review/img-1.jpg"
+                                                         alt>
+                                                </div>
+                                                <div class="details">
+                                                    <div class="name-rating-time">
+                                                        <div class="name-rating">
+                                                            <div>
+                                                                <h4>
+                                                                    {{ c.name }}
+                                                                    <span class="comments-date">
+                                                                        {{ c.create_time }}
+                                                                    </span>
+                                                                </h4>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="review-body">
+                                                        <p>{{ c.content }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane" id="Review">
+                                    <div class="row">
+                                        <div class="col col-lg-12 col-12 review-form-wrapper">
+                                            <div class="review-form" style="margin-top:0;">
+                                                {% if type == '资讯动态' %}
+                                                    <form action="{% url 'comment' detail.id %}" method="post">
+                                                        <div>
+                                                            <input type="text" name="name" class="form-control"
+                                                                   placeholder="用户名称"
+                                                                   required>
+                                                        </div>
+                                                        <div>
+                                                            <textarea class="form-control"
+                                                                      placeholder="输入想评论的内容" name="content"></textarea>
+                                                        </div>
+                                                        <div class="rating-wrapper">
+                                                            <div class="submit">
+                                                                <button type="submit" class="theme-btn-s2">
+                                                                    发布
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                {% elif type == '红色故事' %}
+                                                    <form action="{% url 'comment_story' detail.id %}" method="post">
+                                                        <div>
+                                                            <input type="text" name="name" class="form-control"
+                                                                   placeholder="用户名称"
+                                                                   required>
+                                                        </div>
+                                                        <div>
+                                                            <textarea class="form-control"
+                                                                      placeholder="输入想评论的内容" name="content"></textarea>
+                                                        </div>
+                                                        <div class="rating-wrapper">
+                                                            <div class="submit">
+                                                                <button type="submit" class="theme-btn-s2">
+                                                                    发布
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                {% elif type == '展览藏品' %}
+                                                    <form action="{% url 'comment_treasure' detail.id %}" method="post">
+                                                        <div>
+                                                            <input type="text" name="name" class="form-control"
+                                                                   placeholder="用户名称"
+                                                                   required>
+                                                        </div>
+                                                        <div>
+                                                            <textarea class="form-control"
+                                                                      placeholder="输入想评论的内容" name="content"></textarea>
+                                                        </div>
+                                                        <div class="rating-wrapper">
+                                                            <div class="submit">
+                                                                <button type="submit" class="theme-btn-s2">
+                                                                    发布
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- 右侧 -->
+                <style>
+                    .blog-sidebar .recent-post-widget .post .details {
+                        padding-left: 0;
+                    }
+
+                    .blog-sidebar .recent-post-widget .post .details {
+                        width: 100%;
+                    }
+
+                    .blog-sidebar .about-aa {
+                        background-color: #F9F4F4;
+                        padding: 45px;
+                        position: relative;
+                        z-index: 1;
+                        text-align: left;
+
+                    }
+
+                    .blog-sidebar .about-aa ul {
+                        list-style: none;
+                    }
+
+                    .blog-sidebar .about-aa ul li {
+                        padding-bottom: 15px;
+                    }
+
+                    .blog-sidebar > .widget + .widget {
+                        margin-top: 30px;
+                    }
+
+                    .blog-sidebar {
+                        padding-left: 15px;
+                    }
+                </style>
+                <div class="col col-lg-3">
+                    <div class="blog-sidebar">
+                        <div class="widget about-aa" style="padding: 22px;">
+                            <h3>场馆开放时间</h3>
+                            <ul>
+                                <li>开馆时间 {{ memo.enter }}</li>
+                                <li>停止入馆时间 {{ memo.stop }}</li>
+                                <li>闭馆时间 {{ memo.close }}</li>
+                            </ul>
+                            <p>温馨提示：{{ memo.hint }}</p>
+                        </div>
+                        <div class="widget recent-post-widget">
+                            <h3>最新资讯</h3>
+                            <div class="posts">
+                                {% for recommend in recommend_list %}
+                                    <div class="post">
+                                        <div class="details">
+                                            <h4><a href="{% url 'cont'  recommend.id %}">{{ recommend.title }}</a>
+                                            </h4>
+                                            <span class="date">{{ recommend.release }} </span>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="widget wpo-instagram-widget">
+                            <div class="widget-title">
+                                <h3>藏品推荐</h3>
+                            </div>
+                            <ul class="d-flex">
+                                {% for foo in recommend_treasure %}
+                                    <li><a href="{% url 'cont_treashre' foo.id %}"><img
+                                            src="/static/{{ foo.image }}"
+                                            alt="" style="width:100px;height: 80px;" title="{{ foo.title }}"></a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

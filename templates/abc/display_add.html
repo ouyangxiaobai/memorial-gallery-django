@@ -1,0 +1,88 @@
+{% extends 'abc/public.html' %}
+
+{% block main %}
+    <!--页面主要内容-->
+    <main class="lyear-layout-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>新增藏品</h3>
+                        </div>
+                        <div class="card-body">
+                            <form action="{% url 'display_add' %}" method="post" class="row"
+                                  enctype="multipart/form-data">
+                                <div class="form-group col-md-12">
+                                    <label for="type">分类</label>
+                                    <div class="form-controls">
+                                        <select name="type" class="form-control" id="type">
+                                            {% for type in types %}
+                                                <option value="{{ type.id }}">{{ type.name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="title">标题</label>
+                                    <input type="text" class="form-control" id="title" name="title" value=""
+                                           placeholder="请输入标题" required/>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label class="control-label">
+                                        封面
+                                    </label>
+                                    <img id="up" src="" alt=""
+                                         style="width: 220px;height: 200px;display: block">
+                                    <input id="file1" type="file" name="image" required accept="static/*">
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="status">状态</label>
+                                    <div class="clearfix">
+                                        <label class="lyear-radio radio-inline radio-success">
+                                            <input type="radio" name="status" value="1" checked><span>启用</span>
+                                        </label>
+                                        <label class="lyear-radio radio-inline radio-danger">
+                                            <input type="radio" name="status" value="0"><span>禁用</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <button type="submit" class="btn btn-primary ajax-post" target-form="add-form">新 增
+                                    </button>
+                                    <a type="button" class="btn btn-default" href="{% url 'display_bage' %}"
+                                    >返 回
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script type="text/javascript">
+        var file = document.getElementById('file1');
+        var image = document.getElementById("up");
+        file.onchange = function () {
+            var fileData = this.files[0];
+            var pettern = /^image/;
+
+            console.info(fileData.type)
+
+            if (!pettern.test(fileData.type)) {
+                alert("图片格式不正确");
+                return;
+            }
+            var reader = new FileReader();
+            reader.readAsDataURL(fileData);
+            reader.onload = function (e) {
+                console.log(e); //查看对象
+                console.log(this.result);
+                image.setAttribute("src", this.result)
+            }
+        }
+    </script>
+
+{% endblock %}
+
